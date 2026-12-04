@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagina con area principale, sidebar e ricette</title>
+    <style>
+        /* =====================================
+   MURDOKU - STILE COMPLETO
+   INVESTIGAZIONE / DOSSIER
+===================================== */
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-family: "Georgia", serif;
+            background: #111;
+        }
+
+
+
+
+
+        /* =====================================
+   LOGIN
+===================================== */
+
+
+        #schermataLogin {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient( rgba(0,0,0,0.7), rgba(0,0,0,0.7) ), url("sfondo.jpg");
+            background-size: cover;
+            z-index: 99999;
+        }
+
+
+
+            #schermataLogin h2 {
+                color: #e7c98a;
+                font-size: 70px;
+                letter-spacing: 15px;
+                text-shadow: 4px 4px 10px black;
+            }
+
+
+
+
+        #nomeGiocatore {
+            width: 300px;
+            padding: 15px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: 3px solid #a87c40;
+            text-align: center;
+        }
+
+
+
+
+
+        /* =====================================
+   PAGINA
+===================================== */
+
+
+        #paginaInventario {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient( rgba(0,0,0,.45), rgba(0,0,0,.45) ), url("sfondo.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+
+
+
+            #paginaInventario.aperta {
+                display: flex;
+                flex-direction: row;
+            }
+
+
+
+
+
+        /* =====================================
+   PANNELLI
+===================================== */
+
+
+        #sinistraInventario {
+            width: 30%;
+            height: 100%;
+            overflow: auto;
+            padding: 20px;
+            background: rgba(239,225,190,0.93);
+            border-right: 6px solid #3b2512;
+            box-shadow: 10px 0 30px black;
+        }
+
+        #sinistraInventario {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+
+        #destraInventario {
+            width: 70%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(230,215,180,.92);
+        }
+
+
+
+
+
+        /* =====================================
+   TESTATA
+===================================== */
+
+        #testataInventario {
+            width: 95%;
+            display: grid;
+            grid-template-columns: 150px 1fr 150px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        #bottoneRegolamento {
+            justify-self: start;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #titoloInventario {
+            justify-self: center;
+        }
+
+        #contatore {
+            justify-self: end;
+        }
+
+
+
+        #titoloInventario {
+            font-size: 55px;
+            font-weight: bold;
+            letter-spacing: 12px;
+            color: #24150b;
+            text-shadow: 3px 3px 0 #c39b55, 6px 6px 10px black;
+        }
+
+
+
+
+
+        #contatore {
+            background: #25170b;
+            color: #e8c77d;
+            padding: 12px 25px;
+            border-radius: 15px;
+            border: 3px solid #b78a45;
+            font-size: 22px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px black;
+        }
+
+        #contatore {
+            position: absolute;
+            right: 0;
+        }
+
+
+
+
+        /* =====================================
+   ELEMENTI
+===================================== */
+
+
+        #grigliaElementi {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+        }
+
+
+
+
+
+        .schedaElemento {
+            min-height: 150px;
+            background: linear-gradient( 145deg, #f8edcf, #cbb27c );
+            border: 3px solid #5a3517;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 5px 5px 15px black;
+        }
+
+
+
+            .schedaElemento img {
+                width: 70px;
+                height: 70px;
+                margin: 10px;
+            }
+
+
+
+
+        .nomeElemento {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+
+
+
+
+        .schedaElemento input {
+            width: 80%;
+            padding: 5px;
+        }
+
+
+        .schedaElemento.usato {
+            opacity: 0.35;
+           
+        }
+
+
+
+
+        #regolamento {
+            display: none;
+            position: absolute;
+            top: 90px;
+            right: 20px;
+            width: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(245,235,205,.98);
+            border: 3px solid #5a3517;
+            border-radius: 15px;
+            box-shadow: 0 0 20px black;
+            z-index: 999;
+            text-align: left;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+
+
+            #regolamento h3 {
+                margin: 0 0 15px 0;
+                text-align: center;
+            }
+
+
+
+            #regolamento p {
+                margin: 0;
+                white-space: normal;
+            }
+        /* =====================================
+   SCELTE
+===================================== */
+
+
+        #scelte {
+            background: rgba(80,50,20,.85);
+            padding: 12px 25px;
+            border-radius: 15px;
+            color: #ffe3a3;
+            font-size: 18px;
+            margin: 15px;
+            border: 3px solid #b78a45;
+        }
+
+
+
+
+
+            #scelte label {
+                margin: 0 10px;
+            }
+
+
+
+
+
+        /* =====================================
+   MAPPA
+===================================== */
+
+
+        #mappa {
+            position: relative;
+            width: 75vmin;
+            height: 75vmin;
+            display: grid;
+            grid-template-columns: repeat(12,1fr);
+            grid-template-rows: repeat(12,1fr);
+            border: 3px solid #301b0c;
+            box-shadow: 0 0 25px black;
+            background: black;
+        }
+
+
+
+
+            #mappa img {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                object-fit: fill;
+                z-index: 1;
+            }
+
+
+
+
+
+        .cella {
+            z-index: 2;
+            cursor: pointer;
+        }
+
+
+        #scelte,
+        #comandoIndietro {
+            display: inline-flex;
+            align-items: center;
+        }
+
+
+
+
+        /* =====================================
+   CONTENUTO CELLE
+===================================== */
+
+
+        .xMappa,
+        .aliasMappa {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #8b0000;
+            text-shadow: 2px 2px 5px white;
+        }
+
+
+
+
+
+
+        /* =====================================
+   BOTTONI GENERALI
+===================================== */
+
+
+        button {
+            font-family: Georgia,serif;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 25px;
+            color: #ffe4a3;
+            background: linear-gradient( #79552b, #2b1808 );
+            border: 3px solid #b78a45;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px black;
+        }
+
+
+
+            button:hover {
+                transform: scale(1.05);
+            }
+
+
+
+
+
+
+        /* =====================================
+   VERIFICA GIOCO
+===================================== */
+
+
+        #verifica {
+            margin-top: 25px;
+            width: 320px;
+            height: 70px;
+            font-size: 30px;
+            letter-spacing: 3px;
+            background: linear-gradient( #b51f1f, #510000 );
+            color: white;
+            border: 5px solid #d6a64c;
+            border-radius: 20px;
+            box-shadow: 0 0 25px black, inset 0 0 15px #ffcc66;
+        }
+
+
+
+            #verifica:hover {
+                background: linear-gradient( #d12b2b, #720000 );
+                transform: scale(1.08);
+            }
+
+
+
+        #informazioniCaso {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 170px;
+            padding: 10px;
+            background: rgba(239,225,190,0.95);
+            border: 2px solid #5a3517;
+            border-radius: 10px;
+            box-shadow: 3px 3px 10px black;
+            font-size: 12px;
+            z-index: 10;
+        }
+
+
+
+            #informazioniCaso h3 {
+                font-size: 14px;
+                text-align: center;
+                margin-top: 0;
+            }
+
+
+
+            #informazioniCaso p {
+                margin: 4px 0 10px 0;
+                padding: 5px;
+                background: rgba(255,255,255,.4);
+                border-radius: 5px;
+            }
+
+        /* =====================================
+   MENU NOMI
+===================================== */
+
+
+        #menuNomi {
+            position: fixed;
+            top: 100px;
+            left: 0;
+            width: 250px;
+            max-height: 100vh;
+            overflow-y: auto;
+            background: white;
+            border: 3px solid #5a3517;
+            border-radius: 12px;
+            padding: 10px;
+            z-index: 9999;
+        }
+
+
+
+            #menuNomi button {
+                margin: 5px;
+                width: 200px;
+            }
+
+
+
+
+
+        .indizioElemento {
+            width: 90%;
+            min-height: 35px;
+            height: auto;
+            padding: 6px;
+            margin-top: 8px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.2;
+            overflow-wrap: break-word;
+            white-space: normal;
+            background: rgba(255,255,255,.4);
+            border-radius: 8px;
+        }
+        /* =====================================
+   NAVIGAZIONE FINALE
+===================================== */
+
+
+        #navigazione {
+            margin-top: 20px;
+        }
+
+
+
+            #navigazione button {
+                margin: 5px;
+            }
+    </style>
+</head>
+<body>
+    <div id="schermataLogin">
+
+        <h2>MURDOKU</h2>
+
+        <input type="text"
+               id="nomeGiocatore"
+               placeholder="Inserisci nome">
+
+        <button onclick="login()">
+            Entra
+        </button>
+
+    </div>
+    <div id="paginaInventario">
+
+        <!-- PARTE SINISTRA -->
+        <div id="sinistraInventario">
+
+
+
+
+            <!-- griglia elementi -->
+            <div id="grigliaElementi">
+
+
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+
+
+                <div class="schedaElemento"
+                     data-alias="FU">
+                    <div class="nomeElemento">
+                        Fuoco
+                    </div>
+
+                    <img src="fuoco.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+
+
+                <div class="schedaElemento"
+                     data-alias="TE">
+                    <div class="nomeElemento">
+                        Terra
+                    </div>
+
+                    <img src="terra.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+                <div class="schedaElemento"
+                     data-alias="RO">
+                    <div class="nomeElemento">
+                        Rosalba
+                    </div>
+
+                    <img src="rosalba.png">
+
+                    <div class="indizioElemento">
+                        -
+                    </div>
+                </div>
+
+
+                <!-- altri elementi verranno aggiunti qui -->
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PARTE DESTRA -->
+        <div id="destraInventario">
+
+
+            <!-- LOGIN -->
+            <div id="loginBox">
+
+                <input type="text"
+                       id="nomeGiocatore"
+                       placeholder="Nome giocatore">
+
+                <button onclick="login()">
+                    Entra
+                </button>
+
+            </div>
+
+
+
+            <div id="testataInventario">
+                <button id="bottoneRegolamento"
+                        onclick="mostraRegolamento()">
+
+                    Regolamento
+
+                </button>
+
+                <div id="titoloInventario">
+                    MURDOKU
+                </div>
+
+
+                <div id="contatore">
+                    Murdoku 1 / 5
+                </div>
+
+
+
+
+
+            </div>
+
+
+
+            <!-- modalità -->
+            <div id="barraComandi">
+                <div id="scelte">
+
+                    <label>
+                        <input type="radio" name="azione" value="x" onclick="chiudiMenuNomi()" checked>
+                        Inserisci X
+                    </label>
+
+
+                    <label>
+                        <input type="radio" name="azione" value="nome" onclick="chiudiMenuNomi()">
+                        Inserisci nome
+                    </label>
+
+
+                    <label>
+                        <input type="radio" name="azione" value="cancella" onclick="chiudiMenuNomi()">
+                        Cancella
+                    </label>
+
+                </div>
+                <div id="comandoIndietro">
+
+                    <button onclick="annullaMossa()">
+                        ↩ Indietro
+                    </button>
+
+                </div>
+              </div>
+
+
+                <!-- immagine con griglia -->
+
+                <div id="mappa">
+
+                    <img id="immagineMappa" src="img1.jpg">
+
+
+                </div>
+                <div id="informazioniCaso">
+
+                    <h3>INFORMAZIONI GENERALI</h3>
+
+                    <b>OGGETTI OCCUPABILI</b>
+                    <p id="oggettiOccupabili">-</p>
+
+
+
+                    <b>INDIZI AGGIUNTIVI</b>
+                    <p id="indiziGenerali">-</p>
+
+                </div>
+
+
+                <!-- verifica -->
+
+                <button id="verifica"
+                        onclick="verificaGioco()">
+
+                    Verifica gioco
+
+                </button>
+
+
+
+                <!-- navigazione finale -->
+
+                <div id="navigazione">
+
+                </div>
+                <div id="regolamento">
+
+                    <h3>REGOLAMENTO</h3>
+
+                    <p>
+                        Ogni riga e colonna contiene una e una sola persona. Ogni persona porta con sè un indizio. In alcuni casi ci sono indizi generali aggiuntivi. Alcune caselle con oggetti sono occupabili, leggere attentamente quali e in che modo. Con "affianco" si intende in una delle 4 caselle adiacenti, ma solo se fanno parte della stessa stanza. Le porte hanno due lati: lato apertura che è la casella dove gira la porta e lato chiusura dove non gira. In ogni quadro ci sei te che hai la caratteristica di trovarti in un' area sempre con una e una sola persona. L'obiettivo è capire chi è e chiedergli/le un indizio. Dopo 3 livelli completati avrai il tuo regalo. Per riceverlo alla fine di ogni livello chiedi alla persona che si trovava nella tua stessa area un indizio, completati i 3 livelli dovresti avere la soluzione. Completa gli altri 2 ,scrivendoci le soluzioni in privato , (a chi vuoi) per avere un regalino aggiuntivo.
+                    </p>
+                    <p>
+                        P.S. Consiglio dello sviluppatore... Per mio gusto il gioco diventa più divertente senza fare tentativi. Facendo  tentativi randomici sicuramente si accorcia e si arriva alla soluzione, ma si perde il gusto di ragionare sugli indizi. Il consiglio è di cliccare solo quando sei sicuro. In ogni caso il gioco è tuo e ci puoi giocare come vuoi! La difficoltà non è stata testata su un numero eleveta di cavie. Spero sia equilibrato, in ogni caso spero ti piaccia. Buon compleanno!
+                    </p>
+                </div>
+
+
+            </div>
+
+        </div>
+    <script>
+        // =====================================
+        // MURDOKU - PARTE 1/2
+        // DATI - SALVATAGGIO - LOGIN - GRIGLIA
+        // =====================================
+
+
+        // CONFIGURAZIONE
+
+        const NUMERO_MURDOKU = 5;
+        const DIMENSIONE = 12;
+
+
+        // =====================================
+        // DATI BASE DEI 5 MURDOKU
+        // =====================================
+
+        let datiMurdoku = [];
+        let eseguendoUndo = false;
+
+        for (let i = 1; i <= NUMERO_MURDOKU; i++) {
+
+            datiMurdoku.push({
+
+                id: i,
+
+                immagine: "img" + i + ".jpg",
+
+
+                informazioni: {
+
+                    occupabili: "",
+
+                
+
+                    indizi: ""
+
+                },
+
+
+                soluzione: [],
+                personaggi: [],
+                stato: [],
+                mosse: [],
+                indiziPersone: [],
+                completato: false
+
+            });
+
+        }
+        datiMurdoku[0].informazioni.occupabili =
+            "WC , Macchine";
+
+
+     
+
+
+        datiMurdoku[0].informazioni.indizi =
+            "Nessuno";
+
+        datiMurdoku[1].informazioni.occupabili =
+            "wc, sedie patio, doccia, porte da entramnbi i lati, divano ma solo i posti a sedere (prima colonna del divano no), letto tranne lo schienale(no prima colonna)"; 
+
+
+
+
+
+        datiMurdoku[1].informazioni.indizi =
+            "O due stanze erano vuote, o nessuna"; 
+
+
+        datiMurdoku[2].informazioni.occupabili =
+            "Pollaio tutto, wc , panchina";
+
+
+
+
+
+        datiMurdoku[2].informazioni.indizi =
+            "Ci sono due stanze vuote. Le porte non sono da considerarsi come oggetti, gli altri si"; 
+
+
+
+
+
+        datiMurdoku[3].informazioni.occupabili =
+            "Il letto è da considerarsi come un blocco 3 * 4. Le uniche 4 caselle NON occupabili sono le due in alto al centro dello schienale e le due con i comodini. Il divano è un 2 * 2 tutto occupabile.Scale e wc sono occupabili. Il mobiletto in bagno occupa due caselle e NON è occupabile";
+
+
+
+
+
+datiMurdoku[3].informazioni.indizi =
+            "In ogni stanza o ci sono lo stesso numero di persone fra maschi e femmine o c'è una sola persona"; 
+
+
+        datiMurdoku[0].indiziPersone =
+        [
+            "Ero affianco a dei fiori o a dei cespugli",
+
+            " Non ero davanti a una porta",
+
+            "Ero nella nona riga dall'alto",
+
+            "Ero o in frutteria o in pizzeria, nella loro prima colonna. L'altra stanza era vuota. Non ero nell' ottava riga",
+
+            "Ero dal lato d'apertura di una delle porte",
+
+            "Ero sul water o in una macchina, non su quella blu",
+
+            "Sono esattamente una riga a sud di una persona affianco a un tavolino del pub",
+
+            "Ero in bagno con una donna, a nord di lei",
+
+            "Ero in uno dei due gazebi, nell'altro c'era un uomo",
+
+            "O ero in pizzeria o nel pub",
+
+            "Ero almeno due righe a sud e due colonne a ovest di Alessia, ma non ero la persona più a sud",
+
+            "Sono il festeggiato! Nella mia stanza siamo per forza in 2"
+            ];
+        datiMurdoku[1].indiziPersone =
+            [
+                "Ero l'unica persona affianco a un qualsiasi tavolo",
+
+                "Ero accanto al vaso fiori nel patio. Qualcun altro era accanto ad altri fiori almeno 5 colonne lontano da me",
+
+                "Ci sono esattamente due persone a est di me in giardino e almeno una a sud",
+
+                "Non ero in giardino",
+
+                "Ero nella seconda riga",
+
+                "Ero nella prima colonna. Ero affianco o dentro a degli oggetti ma non vicino ai mobili",
+
+                "Ero l'unica persona davanti a una porta, dalla parte dell'apertura",
+
+                "Ero o sul letto o sul divano. Non ero sola",
+
+                "Sono l'unica persona in giardino affianco ad un oggetto. Non ero nella quarta riga",
+
+                "Se Giulia era sul divano io ero affianco all'armadio, altrimenti ero in giardino",
+
+                "Ero in bagno da solo o con un altro uomo",
+
+                "Sono il festeggiato! Devo stare con un'altra persona"
+            ];
+
+        datiMurdoku[2].indiziPersone = [
+
+            "Ero nella prima o nella quinta colonna",
+
+            "Ero da sola affianco al tavolino del bar",
+
+            "Ero solamente con un altro uomo e una donna, nella stanza con più persone",
+
+            "A sud-ovest di me c'era almeno un uomo, a nord-ovest almeno una donna",
+
+            "Ero nella nona colonna. Non ero nell'ultima riga",
+
+            "Ero nella sesta riga",
+
+            "Ero seduta",
+
+            "Ero in giardino ma non accanto a un vaso né alla panchina",
+
+            "Ero la persona più a sud nella mia stanza. Cinque colonne a est c'era un uomo",
+
+            "Ero affianco ad un albero",
+
+            "Nessuno nella mia zona era affianco ad oggetti",
+
+            "Sono il festeggiato! Devo stare con un'altra persona"
+
+        ];
+        datiMurdoku[3].indiziPersone  = [
+
+            "Ero affianco al mobiletto del bagno",
+
+            "Se io stavo nella scala su allora il patio era vuoto, altrimenti stavo nella scala giù",
+
+            "Se la cucina era vuota stavo in corridoio, altrimenti in cucina. Una riga sopra di me c'era un uomo",
+
+            "Ero affianco al camino. Tre colonne a ovest c'era una donna",
+
+            "Se c'era qualcuno in cucina era affianco al tavolo e più a est di me. Non ero nella quarta riga",
+
+            "Ero davanti a una porta, lato chiusura. Qualcun altro era davanti a un'altra porta, lato apertura",
+
+            "Una riga sotto di me c'era un uomo, una riga sopra una donna",
+
+            "Ero in camera da letto",
+
+            "Ero sul divano, più a nord di chiunque fosse su una scala",
+
+            "Ero nella decima colonna. Nelle due colonne adiacenti c'erano due persone dello stesso sesso",
+
+            "Ero su una scala",
+
+            "Sono il festeggiato! Devo stare con un'altra persona"
+
+        ];
+        datiMurdoku[0].personaggi = [
+
+            {
+                nome: "Bruno",
+                alias: "BR",
+                immagine: "bruno.png"
+            },
+
+            {
+                nome: "Caterina",
+                alias: "CA",
+                immagine: "caterina.png"
+            },
+
+            {
+                nome: "Belu",
+                alias: "BE",
+                immagine: "belu.png"
+            },
+            {
+                nome: "Stella",
+                alias: "ST",
+                immagine: "stella.png"
+            },
+            {
+                nome: "Claudia",
+                alias: "CL",
+                immagine: "claudia.png"
+            },
+            {
+                nome: "Nico",
+                alias: "NI",
+                immagine: "nico.png"
+            },
+            {
+                nome: "Pres",
+                alias: "PR",
+                immagine: "pres.png"
+            },
+            {
+                nome: "Paola",
+                alias: "PA",
+                immagine: "paola.png"
+            },
+            {
+                nome: "Denise",
+                alias: "DE",
+                immagine: "denise.png"
+            },
+            {
+                nome: "Angelo",
+                alias: "AN",
+                immagine: "angelo.png"
+            },
+            {
+                nome: "Lorenzo",
+                alias: "LO",
+                immagine: "lorenzo.png"
+            },
+            {
+                nome: "Marco",
+                alias: "MA",
+                immagine: "casu.png"
+            }
+
+        ];
+        datiMurdoku[1].personaggi = [
+
+            {
+                nome: "Virginia",
+                alias: "VI",
+                immagine: "virginia.png"
+            },
+
+            {
+                nome: "Simone",
+                alias: "SI",
+                immagine: "simone.png"
+            },
+
+            {
+                nome: "Pin",
+                alias: "PI",
+                immagine: "pin.png"
+            },
+            {
+                nome: "Mamone",
+                alias: "MA",
+                immagine: "mamone.png"
+            },
+            {
+                nome: "Alessia",
+                alias: "AL",
+                immagine: "alessia.png"
+            },
+            {
+                nome: "Edoardo",
+                alias: "ED",
+                immagine: "edoardo.png"
+            },
+            {
+                nome: "Irene",
+                alias: "IR",
+                immagine: "irene.png"
+            },
+            {
+                nome: "Giulia",
+                alias: "GI",
+                immagine: "giulia.png"
+            },
+            {
+                nome: "Guso",
+                alias: "GU",
+                immagine: "guso.png"
+            },
+            {
+                nome: "Fiorenzo",
+                alias: "FI",
+                immagine: "fiorenzo.png"
+            },
+            {
+                nome: "Lorenzo",
+                alias: "LO",
+                immagine: "lorenzo.png"
+            },
+            {
+                nome: "Casu",
+                alias: "CA",
+                immagine: "casu.png"
+            }
+
+        ];
+        datiMurdoku[2].personaggi = [
+            {
+                nome: "Beatrice",
+                alias: "BE",
+                immagine: "beatrice.png"
+            },
+            {
+                nome: "Barbara",
+                alias: "BA",
+                immagine: "barbara.png"
+            },
+            {
+                nome: "Angelo",
+                alias: "AN",
+                immagine: "angelo.png"
+            },
+            {
+                nome: "Sara",
+                alias: "SA",
+                immagine: "sara.png"
+            },
+            {
+                nome: "Rosalba",
+                alias: "RO",
+                immagine: "rosalba.png"
+            },
+            {
+                nome: "Guso",
+                alias: "GU",
+                immagine: "guso.png"
+            },
+            {
+                nome: "Pres",
+                alias: "PR",
+                immagine: "pres.png"
+            },
+            {
+                nome: "Nico",
+                alias: "NI",
+                immagine: "nico.png"
+            },
+            {
+                nome: "Stella",
+                alias: "ST",
+                immagine: "stella.png"
+            },
+            {
+                nome: "Virginia",
+                alias: "VI",
+                immagine: "virginia.png"
+            },
+            {
+                nome: "Edoardo",
+                alias: "ED",
+                immagine: "edoardo.png"
+            },
+            {
+                nome: "Marco",
+                alias: "MA",
+                immagine: "casu.png"
+            }
+        ];
+        // =====================================
+        // DATI GIOCATORE
+        // =====================================
+        datiMurdoku[3].personaggi = [
+
+            {
+                nome: "Belu",
+                alias: "BE",
+                immagine: "Belu.png"
+            },
+
+            {
+                nome: "Giulia",
+                alias: "GI",
+                immagine: "giulia.png"
+            },
+
+            {
+                nome: "Fiorenzo",
+                alias: "FI",
+                immagine: "fiorenzo.png"
+            },
+
+            {
+                nome: "Mamone",
+                alias: "MA",
+                immagine: "mamone.png"
+            },
+
+            {
+                nome: "Pin",
+                alias: "PI",
+                immagine: "pin.png"
+            },
+
+            {
+                nome: "Rosalba",
+                alias: "RO",
+                immagine: "rosalba.png"
+            },
+
+            {
+                nome: "Simone",
+                alias: "SI",
+                immagine: "simone.png"
+            },
+
+            {
+                nome: "Barbara",
+                alias: "BA",
+                immagine: "barbara.png"
+            },
+
+            {
+                nome: "Alessia",
+                alias: "AL",
+                immagine: "alessia.png"
+            },
+
+            {
+                nome: "Claudia",
+                alias: "CL",
+                immagine: "claudia.png"
+            },
+
+            {
+                nome: "Paola",
+                alias: "PA",
+                immagine: "paola.png"
+            },
+
+         
+
+            {
+                nome: "Casu",
+                alias: "CA",
+                immagine: "casu.png"
+            }
+
+        ];
+
+       let giocatore = null;
+
+
+function caricaGiocatore(nome) {
+
+
+    let salvataggio =
+        localStorage.getItem(
+            "murdoku_" + nome
+        );
+
+
+    if (salvataggio) {
+
+
+        giocatore =
+            JSON.parse(
+                salvataggio
+            );
+
+
+        // aggiorna dati nuovi nei vecchi salvataggi
+        giocatore.giochi.forEach((gioco, indice) => {
+
+
+            gioco.indiziPersone =
+                datiMurdoku[indice].indiziPersone;
+
+
+            gioco.informazioni =
+                datiMurdoku[indice].informazioni;
+
+
+        });
+
+
+    }
+    else {
+
+
+        giocatore = {
+
+
+            nome: nome,
+
+
+            corrente: 1,
+
+
+            giochi: JSON.parse(
+                JSON.stringify(datiMurdoku)
+            )
+
+
+        };
+
+
+    }
+
+
+}
+
+
+
+        if (!giocatore) {
+
+
+            giocatore = {
+
+
+                nome: "",
+
+
+                corrente: 1,
+
+
+                giochi: datiMurdoku
+
+
+            };
+
+
+        }
+
+
+
+
+        // =====================================
+        // VARIABILI DI GIOCO
+        // =====================================
+
+
+        let griglia = [];
+
+        let cellaSelezionata = null;
+
+
+
+        // =====================================
+        // AVVIO
+        // =====================================
+
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+
+
+                creaGriglia();
+
+
+              
+
+                creaEventi();
+
+
+                aggiornaLogin();
+
+
+            });
+
+
+
+
+
+        // =====================================
+        // SALVATAGGIO GENERALE
+        // =====================================
+
+
+        function salva() {
+
+
+            localStorage.setItem(
+
+                "murdoku_" + giocatore.nome,
+
+                JSON.stringify(giocatore)
+
+            );
+
+
+        }
+
+
+
+
+
+        // =====================================
+        // LOGIN
+        // =====================================
+
+
+        function login() {
+
+
+            let nome =
+                document.getElementById(
+                    "nomeGiocatore"
+                ).value.trim();
+
+
+
+            if (nome == "") {
+
+                alert(
+                    "Inserisci il nome"
+                );
+
+                return;
+
+            }
+
+
+
+            caricaGiocatore(nome);
+            document.getElementById("loginBox").style.display = "none";
+
+
+            salva();
+
+
+
+            document.getElementById(
+                "schermataLogin"
+            ).style.display = "none";
+
+
+
+            document.getElementById(
+                "paginaInventario"
+            ).style.display = "flex";
+
+
+
+            aggiornaLogin();
+
+
+            caricaMurdoku(
+                giocatore.corrente
+            );
+
+
+        }
+
+
+
+
+        function aggiornaLogin() {
+
+
+
+            let box =
+                document.getElementById(
+                    "loginBox"
+                );
+
+
+
+            if (
+                box &&
+                giocatore.nome != ""
+            ) {
+
+
+                box.innerHTML =
+                    "Giocatore: "
+                    +
+                    giocatore.nome;
+
+
+            }
+
+
+        }
+
+
+
+
+
+
+        // =====================================
+        // CREAZIONE GRIGLIA 12x12
+        // =====================================
+
+
+        function creaGriglia() {
+
+
+
+            let mappa =
+                document.getElementById(
+                    "mappa"
+                );
+
+
+
+            let immagine =
+                mappa.querySelector(
+                    "img"
+                );
+
+
+
+            mappa.innerHTML = "";
+
+
+            mappa.appendChild(
+                immagine
+            );
+
+
+
+            griglia = [];
+
+
+
+            for (let r = 0; r < DIMENSIONE; r++) {
+
+
+
+                griglia[r] = [];
+
+
+
+                for (let c = 0; c < DIMENSIONE; c++) {
+
+
+
+                    griglia[r][c] = null;
+
+
+
+                    let cella =
+                        document.createElement(
+                            "div"
+                        );
+
+
+
+                    cella.className = "cella";
+
+
+
+                    cella.dataset.riga = r;
+
+                    cella.dataset.colonna = c;
+
+
+
+                    mappa.appendChild(
+                        cella
+                    );
+
+
+
+                }
+
+
+            }
+
+
+
+        }
+
+
+
+
+
+
+        // =====================================
+        // EVENTI CELLE
+        // =====================================
+
+
+        function creaEventi() {
+
+
+
+            document
+                .querySelectorAll(".cella")
+                .forEach(cella => {
+
+
+
+                    cella.addEventListener(
+                        "click",
+                        function () {
+
+
+
+                            cellaSelezionata = this;
+
+
+                            
+                            let scelta =
+                                document.querySelector(
+                                    'input[name="azione"]:checked'
+                                );
+
+
+
+                            if (!scelta) {
+
+                                return;
+
+                            }
+
+
+
+
+                            if (scelta.value == "x") {
+
+
+                                inserisciX(this);
+
+
+                            }
+
+
+
+                            if (scelta.value == "nome") {
+
+
+                                apriSceltaNomi(this);
+
+
+                            }
+
+
+                            if (scelta.value == "cancella") {
+
+                                chiudiMenuNomi();
+
+                                cancellaCella(this);
+
+                            }
+
+
+
+                        });
+
+
+
+                });
+
+
+
+        }
+
+
+
+
+
+
+        // =====================================
+        // CARICA MURDOKU
+        // =====================================
+
+
+        function caricaMurdoku(numero) {
+
+
+            giocatore.corrente = numero;
+
+
+            let gioco =
+                giocatore.giochi[numero - 1];
+            let schede =
+                document.querySelectorAll(".schedaElemento");
+
+
+            schede.forEach((scheda, indice) => {
+
+                let box =
+                    scheda.querySelector(".indizioElemento");
+
+
+                if (box) {
+
+                    box.innerHTML =
+                        gioco.indiziPersone[indice] || "-";
+
+                }
+
+            });
+            caricaPersonaggi(gioco);
+            let info =
+                gioco.informazioni;
+
+
+
+            document.getElementById(
+                "oggettiOccupabili"
+            ).innerHTML =
+                info.occupabili;
+
+
+
+         
+
+
+
+            document.getElementById(
+                "indiziGenerali"
+            ).innerHTML =
+                info.indizi;
+
+
+
+            document.getElementById(
+                "immagineMappa"
+            ).src =
+                gioco.immagine;
+
+
+
+            document.getElementById(
+                "contatore"
+            ).innerHTML =
+
+                "Murdoku "
+                +
+                numero
+                +
+                " / "
+                +
+                NUMERO_MURDOKU;
+
+
+
+            pulisciMappa();
+
+
+            caricaStato();
+            aggiornaElementiDisponibili();
+
+            salva();
+
+        }
+
+
+
+
+
+
+        // =====================================
+        // PULIZIA MAPPA
+        // =====================================
+        function aggiornaElementiUsati() {
+
+            // prima pulisce tutte le sfocature
+            document
+                .querySelectorAll(".schedaElemento")
+                .forEach(elemento => {
+
+                    elemento.classList.remove("usato");
+
+                });
+
+
+            // guarda tutte le celle della mappa
+            document
+                .querySelectorAll(".cella")
+                .forEach(cella => {
+
+
+                    let alias =
+                        cella.dataset.alias;
+
+
+                    if (alias) {
+
+                        let elemento =
+                            document.querySelector(
+                                '[data-alias="' + alias + '"]'
+                            );
+
+
+                        if (elemento) {
+
+                            elemento.classList.add(
+                                "usato"
+                            );
+
+                        }
+
+                    }
+
+
+                });
+
+        }
+
+        function pulisciMappa() {
+
+
+
+            document
+                .querySelectorAll(".cella")
+                .forEach(cella => {
+
+
+                    cella.innerHTML = "";
+
+
+                    cella.className = "cella";
+
+
+                });
+
+
+
+            for (let r = 0; r < DIMENSIONE; r++) {
+
+                for (let c = 0; c < DIMENSIONE; c++) {
+
+
+                    griglia[r][c] = null;
+
+
+                }
+
+            }
+
+
+
+          
+
+
+
+        }
+        // =====================================
+        // MURDOKU - PARTE 2/2
+        // ELEMENTI - VERIFICA - SOLUZIONE - NAVIGAZIONE
+        // =====================================
+
+
+
+        // =====================================
+        // INSERISCI X
+        // =====================================
+
+
+        function inserisciX(cella) {
+
+
+            // se c'era già una persona nella cella
+            if (cella.dataset.alias) {
+
+                let vecchio =
+                    document.querySelector(
+                        '[data-alias="' + cella.dataset.alias + '"]'
+                    );
+
+
+                if (vecchio) {
+
+                    vecchio.classList.remove(
+                        "usato"
+                    );
+
+                }
+
+            }
+            registraMossa(
+                cella,
+                "X"
+            );
+
+            cella.innerHTML = "X";
+
+
+            cella.className =
+                "cella xMappa";
+
+
+            // tolgo l'alias perché ora c'è una X
+            cella.dataset.alias = "X";
+
+
+            salvaCella(
+                cella,
+                "X"
+            );
+
+
+            salvaPartita();
+
+            aggiornaElementiDisponibili();
+            salvaSoluzione();
+
+        }
+
+        function registraMossa(cella, nuovoValore) {
+
+            if (eseguendoUndo) {
+                return;
+            }
+
+
+            let gioco =
+                giocatore.giochi[
+                giocatore.corrente - 1
+                ];
+
+
+            gioco.mosse.push({
+
+                riga: cella.dataset.riga,
+
+                colonna: cella.dataset.colonna,
+
+                prima: cella.dataset.alias || "",
+
+                dopo: nuovoValore
+
+            });
+
+        }
+
+        // =====================================
+        // MENU SCELTA NOMI
+        // =====================================
+
+
+        function apriSceltaNomi(cella) {
+
+
+
+            let vecchio =
+                document.getElementById(
+                    "menuNomi"
+                );
+
+
+            if (vecchio) {
+
+                vecchio.remove();
+
+            }
+
+
+
+            let menu =
+                document.createElement(
+                    "div"
+                );
+
+
+            menu.id = "menuNomi";
+
+
+
+            let posizione =
+                cella.getBoundingClientRect();
+
+
+
+            let rettangolo =
+                cella.getBoundingClientRect();
+
+
+            menu.style.left =
+                rettangolo.left + "px";
+
+
+            menu.style.top =
+                "20px";
+
+
+
+
+            document
+                .querySelectorAll(".schedaElemento")
+                .forEach(elemento => {
+
+
+                    if (
+                        !elemento.classList.contains("usato")
+                    ) {
+
+
+
+                        let nome =
+                            elemento.querySelector(
+                                ".nomeElemento"
+                            ).innerText;
+
+
+
+                        let bottone =
+                            document.createElement(
+                                "button"
+                            );
+
+
+
+                        bottone.innerText = nome;
+
+
+
+                        bottone.addEventListener("click", function (e) {
+
+                            e.preventDefault();
+                            e.stopPropagation();
+
+
+                            inserisciElemento(
+                                cella,
+                                elemento
+                            );
+
+
+                            menu.remove();
+
+
+                        });
+
+
+
+                        menu.appendChild(
+                            bottone
+                        );
+
+
+
+                    }
+
+
+
+                });
+
+
+
+            document.body.appendChild(
+                menu
+            );
+
+
+
+        }
+
+
+
+
+
+
+        // =====================================
+        // INSERISCI PERSONAGGIO
+        // =====================================
+
+
+        function inserisciElemento(
+            cella,
+            elemento
+        ) {
+
+            // se nella cella c'era già un elemento
+            if (cella.dataset.alias) {
+
+                let vecchio =
+                    document.querySelector(
+                        '[data-alias="' + cella.dataset.alias + '"]'
+                    );
+
+
+                if (vecchio) {
+
+                    vecchio.classList.remove(
+                        "usato"
+                    );
+
+                }
+
+            }
+          
+
+            let alias =
+                elemento.dataset.alias;
+
+            registraMossa(
+    cella,
+    alias
+);
+            cella.innerHTML = alias;
+
+
+            cella.className =
+                "cella aliasMappa";
+
+
+            cella.dataset.alias =
+                alias;
+
+
+            elemento.classList.add(
+                "usato"
+            );
+
+
+            salvaCella(
+                cella,
+                alias
+            );
+
+
+            salvaPartita();
+            aggiornaElementiDisponibili();
+            salvaSoluzione();
+
+        }
+
+
+
+
+
+        // =====================================
+        // CANCELLA
+        // =====================================
+
+
+        function cancellaCella(cella) {
+
+
+            let valore =
+                cella.innerHTML;
+
+
+
+            if (valore != "") {
+
+                registraMossa(
+                    cella,
+                    ""
+                );
+                document
+                    .querySelectorAll(".schedaElemento")
+                    .forEach(elemento => {
+
+
+                        let nome =
+                            elemento.querySelector(
+                                ".nomeElemento"
+                            ).innerText;
+
+
+
+                        let alias =
+                            nome
+                                .substring(0, 2)
+                                .toUpperCase();
+
+
+
+                        if (alias == valore) {
+
+
+                            elemento.classList.remove(
+                                "usato"
+                            );
+
+
+                        }
+
+
+
+                    });
+
+
+
+            }
+
+
+
+            cella.innerHTML = "";
+
+
+            cella.className = "cella";
+
+            cella.dataset.alias = "";
+
+            let riga =
+                cella.dataset.riga;
+
+
+            let colonna =
+                cella.dataset.colonna;
+
+
+
+            griglia[riga][colonna] = null;
+
+
+
+            chiudiMenuNomi();
+
+
+            salvaPartita();
+
+
+
+        }
+
+
+
+
+
+        // =====================================
+        // SALVA VALORE CELLA
+        // =====================================
+
+
+        function salvaCella(
+            cella,
+            valore
+        ) {
+
+
+            let r =
+                cella.dataset.riga;
+
+
+            let c =
+                cella.dataset.colonna;
+
+
+
+            griglia[r][c] = valore;
+
+
+        }
+
+
+
+
+
+        // =====================================
+        // CONTROLLO CELLE COMPLETE
+        // =====================================
+
+
+
+
+
+
+
+
+
+        // =====================================
+        // SALVA PARTITA IN CORSO
+        // =====================================
+
+
+        function salvaPartita() {
+
+
+
+            let gioco =
+                giocatore.giochi[
+                giocatore.corrente - 1
+                ];
+
+
+
+            gioco.stato = [];
+
+
+
+            for (let r = 0; r < DIMENSIONE; r++) {
+
+
+                for (let c = 0; c < DIMENSIONE; c++) {
+
+
+
+                    if (
+                        griglia[r][c] != null
+                    ) {
+
+
+                        gioco.stato.push({
+
+                            riga: r,
+
+                            colonna: c,
+
+                            valore:
+                                griglia[r][c]
+
+
+                        });
+
+
+                    }
+
+
+
+                }
+
+
+            }
+
+
+
+            salva();
+
+
+
+        }
+
+
+
+
+
+        // =====================================
+        // CARICA PARTITA SALVATA
+        // =====================================
+
+
+        function caricaStato() {
+
+
+
+            let gioco =
+                giocatore.giochi[
+                giocatore.corrente - 1
+                ];
+
+
+
+
+            if (
+                gioco.stato.length == 0
+            ) {
+
+                return;
+
+            }
+
+
+
+
+
+            gioco.stato.forEach(
+                posizione => {
+
+
+
+                    let cella =
+                        document.querySelector(
+                            `[data-riga="${posizione.riga}"][data-colonna="${posizione.colonna}"]`
+                        );
+
+
+
+                    if (cella) {
+
+
+
+                        cella.innerHTML =
+                            posizione.valore;
+
+
+
+                        if (
+                            posizione.valore == "X"
+                        ) {
+
+                            cella.className =
+                                "cella xMappa";
+
+                        }
+                        else {
+
+
+                            cella.className =
+                                "cella aliasMappa";
+
+
+                        }
+
+
+
+                        griglia[
+                            posizione.riga
+                        ]
+                        [
+                            posizione.colonna
+                        ]
+                            =
+                            posizione.valore;
+
+
+
+                    }
+
+
+
+                });
+
+
+            aggiornaElementiDisponibili();
+            
+
+
+
+        }
+
+
+        function aggiornaElementiDisponibili() {
+
+            // prima resetta tutto
+            document
+                .querySelectorAll(".schedaElemento")
+                .forEach(elemento => {
+
+                    elemento.classList.remove("usato");
+
+                });
+
+
+
+            // controlla cosa è già nella griglia
+            for (let r = 0; r < DIMENSIONE; r++) {
+
+                for (let c = 0; c < DIMENSIONE; c++) {
+
+
+                    let valore =
+                        griglia[r][c];
+
+
+                    if (valore) {
+
+
+                        document
+                            .querySelectorAll(".schedaElemento")
+                            .forEach(elemento => {
+
+
+                                let nome =
+                                    elemento.querySelector(
+                                        ".nomeElemento"
+                                    ).innerText;
+
+
+
+                                let alias =
+                                    nome
+                                        .substring(0, 2)
+                                        .toUpperCase();
+
+
+
+                                if (alias == valore) {
+
+
+                                    elemento.classList.add(
+                                        "usato"
+                                    );
+
+
+                                }
+
+
+
+                            });
+
+
+
+                    }
+
+
+                }
+
+
+            }
+
+
+        }
+
+
+
+        // =====================================
+        // SALVA SOLUZIONE (CREATORE)
+        // =====================================
+
+
+        function salvaSoluzione() {
+
+
+
+            let gioco =
+                giocatore.giochi[
+                giocatore.corrente - 1
+                ];
+
+
+
+            gioco.soluzione = [];
+
+
+
+            for (let r = 0; r < DIMENSIONE; r++) {
+
+
+
+                gioco.soluzione[r] = [];
+
+
+
+                for (let c = 0; c < DIMENSIONE; c++) {
+
+
+
+                    gioco.soluzione[r][c] =
+                        griglia[r][c];
+
+
+                }
+
+
+            }
+
+
+
+            salva();
+
+
+
+
+
+
+        }
+
+
+
+
+
+        // =====================================
+        // VERIFICA GIOCO
+        // =====================================
+        let soluzioniMurdoku = [
+
+            // MURDOKU 1
+            [
+                { elemento: "PA", riga: 1, colonna: 11 },
+                { elemento: "ST", riga: 2, colonna: 3 },
+                { elemento: "CA", riga: 3, colonna: 12},
+                { elemento: "CL", riga: 4, colonna: 8 },
+                { elemento: "NI", riga: 5, colonna: 2 },
+                { elemento: "AN", riga: 6, colonna: 7 },
+                { elemento: "PR", riga: 7, colonna: 9 },
+                { elemento: "MA", riga: 8, colonna: 1 },
+                { elemento: "BE", riga: 9, colonna: 5 },
+                { elemento: "BR", riga: 10, colonna: 4 },
+                { elemento: "LO", riga: 11, colonna: 6 },
+                { elemento: "DE", riga: 12, colonna: 10 }
+            ],
+
+
+            // MURDOKU 2
+         
+            [
+                { elemento: "LO", riga: 1, colonna: 4 },
+                { elemento: "AL", riga: 2, colonna: 9 },
+                { elemento: "MA", riga: 3, colonna: 7 },
+                { elemento: "IR", riga: 4, colonna: 8 },
+                { elemento: "GI", riga: 5, colonna: 2 },
+                { elemento: "PI", riga: 6, colonna: 10 },
+                { elemento: "CA", riga: 7, colonna: 5 },
+                { elemento: "GU", riga: 8, colonna: 12 },
+                { elemento: "VI", riga: 9, colonna: 6 },
+                { elemento: "FI", riga: 10, colonna: 11 },
+                { elemento: "ED", riga: 11, colonna: 1 },
+                { elemento: "SI", riga: 12, colonna: 3 }
+            ],
+
+
+            // MURDOKU 3
+            [
+                { elemento: "VI", riga: 1, colonna: 3 },
+                { elemento: "SA", riga: 2, colonna: 6 },
+                { elemento: "AN", riga: 3, colonna: 4 },
+                { elemento: "BE", riga: 4, colonna: 1 },
+                { elemento: "BA", riga: 5, colonna: 8 },
+                { elemento: "GU", riga: 6, colonna: 12 },
+                { elemento: "RO", riga: 7, colonna: 9 },
+                { elemento: "NI", riga: 8, colonna: 2 },
+                { elemento: "PR", riga: 9, colonna: 11 },
+                { elemento: "ED", riga: 10, colonna: 10 },
+                { elemento: "MA", riga: 11, colonna: 7 },
+                { elemento: "ST", riga: 12, colonna: 5}
+            ],
+
+
+            // MURDOKU 4
+            [
+                { elemento: "PI", riga: 1, colonna: 1 },
+                { elemento: "BE", riga: 2, colonna: 4 },
+                { elemento: "BA", riga: 3, colonna: 9 },
+                { elemento: "SI", riga: 4, colonna: 6 },
+                { elemento: "CA", riga: 5, colonna: 3 },
+                { elemento: "CL", riga: 6, colonna: 10 },
+                { elemento: "AL", riga: 7, colonna: 5 },
+                { elemento: "GI", riga: 8, colonna: 12},
+                { elemento: "MA", riga: 9, colonna: 8 },
+                { elemento: "FI", riga: 10, colonna: 2 },
+                { elemento: "RO", riga: 11, colonna: 7 },
+                { elemento: "PA", riga: 12, colonna: 11 }
+
+            ],
+
+
+            // MURDOKU 5
+            [
+
+            ]
+
+        ];
+        function annullaMossa() {
+
+            let gioco =
+                giocatore.giochi[
+                giocatore.corrente - 1
+                ];
+
+
+            if (gioco.mosse.length === 0) {
+
+                alert("Non ci sono mosse");
+
+                return;
+
+            }
+
+
+            let ultima =
+                gioco.mosse.pop();
+
+
+            let cella =
+                document.querySelector(
+                    `[data-riga="${ultima.riga}"][data-colonna="${ultima.colonna}"]`
+                );
+
+
+            eseguendoUndo = true;
+
+
+            if (ultima.prima === "") {
+
+                cancellaCella(cella);
+
+            }
+            else if (ultima.prima === "X") {
+
+                inserisciX(cella);
+
+            }
+            else {
+
+                let elemento =
+                    document.querySelector(
+                        `[data-alias="${ultima.prima}"]`
+                    );
+
+
+                if (elemento) {
+
+                    inserisciElemento(
+                        cella,
+                        elemento
+                    );
+
+                }
+
+            }
+
+
+            eseguendoUndo = false;
+
+
+            salvaPartita();
+
+        }
+
+        function verificaGioco() {
+
+
+            let soluzione =
+                soluzioniMurdoku[
+                giocatore.corrente - 1
+                ];
+
+
+
+            let corretto = true;
+
+
+
+            soluzione.forEach(posizione => {
+
+
+                // trasformazione da 1 based a 0 based
+                let riga = posizione.riga - 1;
+                let colonna = posizione.colonna - 1;
+
+
+
+                let cella =
+                    document.querySelector(
+                        `[data-riga="${riga}"][data-colonna="${colonna}"]`
+                    );
+
+
+
+                if (
+                    !cella ||
+                    cella.innerHTML != posizione.elemento
+                ) {
+
+                    corretto = false;
+
+                }
+
+
+
+            });
+
+
+
+            if (corretto) {
+
+
+                alert("CORRETTO!");
+
+
+
+                giocatore.giochi[
+                    giocatore.corrente - 1
+                ].completato = true;
+
+
+
+                salva();
+
+                document.querySelectorAll(".cella").forEach(cella => {
+
+                    cella.innerHTML = "";
+
+                    cella.className = "cella";
+
+                    cella.dataset.alias = "";
+
+                });
+
+                if (
+                    giocatore.corrente < NUMERO_MURDOKU
+                ) {
+
+
+                    caricaMurdoku(
+                        giocatore.corrente + 1
+                    );
+
+
+                }
+                else {
+
+
+                    creaNavigazione();
+
+
+                }
+
+
+
+            }
+            else {
+
+
+                alert("NON CORRETTO!");
+
+
+            }
+
+
+        }
+
+        
+
+        function chiudiMenuNomi() {
+
+            let menu =
+                document.getElementById("menuNomi");
+
+
+            if (menu) {
+
+                menu.remove();
+
+            }
+
+        }
+        function mostraRegolamento() {
+
+            let r =
+                document.getElementById("regolamento");
+
+
+            if (r.style.display == "block") {
+
+                r.style.display = "none";
+
+            }
+
+            else {
+
+                r.style.display = "block";
+
+            }
+
+        }
+
+        // =====================================
+        // NAVIGAZIONE FINALE
+        // =====================================
+
+        function caricaPersonaggi(gioco) {
+
+            let contenitore =
+                document.getElementById("grigliaElementi");
+
+
+            contenitore.innerHTML = "";
+
+
+            gioco.personaggi.forEach((persona, indice) => {
+
+
+                let scheda =
+                    document.createElement("div");
+
+
+                scheda.className =
+                    "schedaElemento";
+
+
+                scheda.dataset.alias =
+                    persona.alias;
+
+
+
+                scheda.innerHTML = `
+
+    <div class="nomeElemento">
+        ${persona.nome}
+    </div>
+
+
+    <img src="${persona.immagine}">
+
+
+    <div class="indizioElemento">
+        ${gioco.indiziPersone[indice] || "-"}
+    </div>
+
+`;
+
+
+                contenitore.appendChild(scheda);
+
+
+            });
+
+        }
+        function creaNavigazione() {
+
+
+
+            let box =
+                document.getElementById(
+                    "navigazione"
+                );
+
+
+
+            box.innerHTML = "";
+
+
+
+            for (
+                let i = 1;
+                i <= NUMERO_MURDOKU;
+                i++
+            ) {
+
+
+
+                let bottone =
+                    document.createElement(
+                        "button"
+                    );
+
+
+
+                bottone.innerText =
+                    "Murdoku " + i;
+
+
+
+                bottone.onclick = function () {
+
+
+
+                    caricaMurdoku(i);
+
+
+
+                };
+
+
+
+                box.appendChild(
+                    bottone
+                );
+
+
+
+            }
+
+
+
+        }
+    </script>
+
+
+
+</body>
+</html>
+
