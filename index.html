@@ -78,22 +78,21 @@
    PAGINA
 ===================================== */
 
-
         #paginaInventario {
             display: none;
             width: 100%;
-            height: calc(100dvh - 60px);
-            background: linear-gradient( rgba(0,0,0,.45), rgba(0,0,0,.45) ), url("sfondo.jpg");
-            background-size: cover;
-            background-position: center;
+            position: relative;
+            padding-top: 60px;
+            box-sizing: border-box;
+            height: 100dvh;
         }
-
-
 
 
             #paginaInventario.aperta {
                 display: flex;
                 flex-direction: row;
+                height: 100dvh;
+                overflow: hidden;
             }
 
 
@@ -104,23 +103,20 @@
    PANNELLI
 ===================================== */
 
-
         #sinistraInventario {
             width: 30%;
-            height: 100%;
+            height: calc(100dvh - 60px);
             display: flex;
             flex-direction: column;
             padding: 20px;
             background: rgba(239,225,190,0.93);
             border-right: 6px solid #3b2512;
             box-shadow: 10px 0 30px black;
-        }
-
-        #sinistraInventario {
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
 
+     
 
         #destraInventario {
             width: 70%;
