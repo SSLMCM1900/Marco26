@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="MURDOKU">
-    <link rel="apple-touch-icon" href="icona.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-title" content="MURDOKU">
+    <link rel="icon" href="icona.png">
     <title>Pagina con area principale, sidebar e ricette</title>
     <style>
         /* =====================================
@@ -366,8 +366,81 @@
             align-items: center;
         }
 
+        .cella {
+            position: relative;
+        }
 
 
+        .noteCella {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 100%;
+            height: 100%;
+            font-size: 10px;
+        }
+
+
+
+        .singolaNota {
+            position: absolute;
+            font-weight: bold;
+            color: red;
+        }
+
+
+
+        /* prima colonna */
+
+        .nota1,
+        .nota2,
+        .nota3 {
+            left: 2px;
+        }
+
+
+
+        /* seconda colonna */
+
+        .nota4,
+        .nota5,
+        .nota6 {
+            left: 35%;
+        }
+
+
+
+        /* terza colonna */
+
+        .nota7,
+        .nota8,
+        .nota9 {
+            left: 68%;
+        }
+
+
+
+        /* righe */
+
+        .nota1,
+        .nota4,
+        .nota7 {
+            top: 2px;
+        }
+
+
+        .nota2,
+        .nota5,
+        .nota8 {
+            top: 35%;
+        }
+
+
+        .nota3,
+        .nota6,
+        .nota9 {
+            top: 68%;
+        }
 
         /* =====================================
            CONTENUTO CELLE
@@ -784,7 +857,10 @@
                         <input type="radio" name="azione" value="nome" onclick="chiudiMenuNomi()">
                         Inserisci nome
                     </label>
-
+                    <label>
+                        <input type="radio" name="azione" value="nota" onclick="chiudiMenuNomi()">
+                        Inserisci nota
+                    </label>
 
                     <label>
                         <input type="radio" name="azione" value="cancella" onclick="chiudiMenuNomi()">
@@ -834,7 +910,7 @@
                     <h3>REGOLAMENTO</h3>
 
                     <p>
-                        Ogni riga e colonna contiene una e una sola persona. Ogni persona porta con sè un indizio. In alcuni casi ci sono indizi generali aggiuntivi. Alcune caselle con oggetti sono occupabili, leggere attentamente quali e in che modo. Con "affianco" si intende in una delle 4 caselle adiacenti, ma solo se fanno parte della stessa stanza. Le porte hanno due lati: lato apertura che è la casella dove gira la porta e lato chiusura dove non gira. In ogni quadro ci sei te che hai la caratteristica di trovarti in un' area sempre con una e una sola persona. L'obiettivo è capire chi è e chiedergli/le un indizio. Dopo 3 livelli completati avrai il tuo regalo. Per riceverlo alla fine di ogni livello chiedi alla persona che si trovava nella tua stessa area un indizio, completati i 3 livelli dovresti avere la soluzione. Completa gli altri 2 ,scrivendoci le soluzioni in privato , (a chi vuoi) per avere un regalino aggiuntivo.
+                        Ogni riga e colonna contiene una e una sola persona. Ogni persona porta con sè un indizio. In alcuni casi ci sono indizi generali aggiuntivi. Alcune caselle con oggetti sono occupabili, leggere attentamente quali e in che modo. Con "affianco" o "vicino" si intende in una delle 4 caselle adiacenti, ma solo se fanno parte della stessa stanza. Le porte hanno due lati: lato apertura che è la casella vicino alla porta dove gira la porta e lato chiusura che è la casella vicino alla porta  dove non gira. In ogni quadro ci sei te che hai la caratteristica di trovarti in un' area sempre con una e una sola persona. L'obiettivo è capire chi è e chiedergli/le un indizio relativo al tuo regalo. Dopo 3 livelli completati avrai il regalo. Per riceverlo alla fine di ogni livello chiedi alla persona che si trovava nella tua stessa area un indizio relativo al regalo, completati i 3 livelli avrai i tre indizi e infine il regalo. Completa gli altri 2 ,scrivendoci le soluzioni in privato , (a chi vuoi) per avere un regalino aggiuntivo.
                     </p>
                     <p>
                         P.S. Consiglio dello sviluppatore... Per mio gusto il gioco diventa più divertente senza fare tentativi. Facendo  tentativi randomici sicuramente si accorcia e si arriva alla soluzione, ma si perde il gusto di ragionare sugli indizi. Il consiglio è di cliccare solo quando sei sicuro. In ogni caso il gioco è tuo e ci puoi giocare come vuoi! La difficoltà non è stata testata su un numero eleveta di cavie. Spero sia equilibrato, in ogni caso spero ti piaccia. Buon compleanno!
@@ -1418,6 +1494,7 @@ function caricaGiocatore(nome) {
         let griglia = [];
 
         let cellaSelezionata = null;
+        let modalitaMenu = "alias";
 
 
 
@@ -1613,7 +1690,11 @@ function caricaGiocatore(nome) {
 
 
 
-                    griglia[r][c] = null;
+                    
+                    griglia[r][c] = {
+                        valore: null,
+                        note: []
+                    };
 
 
 
@@ -1650,7 +1731,7 @@ function caricaGiocatore(nome) {
         }
 
 
-
+        let modalitaInserimento = "nome";
 
 
 
@@ -1703,13 +1784,20 @@ function caricaGiocatore(nome) {
 
                             }
 
-
-
                             if (scelta.value == "nome") {
 
+                                modalitaInserimento = "nome";
 
                                 apriSceltaNomi(this);
 
+                            }
+
+
+                            if (scelta.value == "nota") {
+
+                                modalitaInserimento = "nota";
+
+                                apriSceltaNomi(this);
 
                             }
 
@@ -1902,7 +1990,10 @@ function caricaGiocatore(nome) {
                 for (let c = 0; c < DIMENSIONE; c++) {
 
 
-                    griglia[r][c] = null;
+                    griglia[r][c] = {
+                        valore: null,
+                        note: []
+                    };
 
 
                 }
@@ -1931,50 +2022,95 @@ function caricaGiocatore(nome) {
         function inserisciX(cella) {
 
 
-            // se c'era già una persona nella cella
-            if (cella.dataset.alias) {
+            let riga =
+                cella.dataset.riga;
 
-                let vecchio =
+
+            let colonna =
+                cella.dataset.colonna;
+
+
+
+            // se c'era un personaggio nella cella lo libera
+
+            let vecchio =
+                griglia[riga][colonna]
+                    ? griglia[riga][colonna].valore
+                    : null;
+
+
+
+            if (vecchio && vecchio != "X") {
+
+
+                let elemento =
                     document.querySelector(
-                        '[data-alias="' + cella.dataset.alias + '"]'
+                        '[data-alias="' + vecchio + '"]'
                     );
 
 
-                if (vecchio) {
+                if (elemento) {
 
-                    vecchio.classList.remove(
+                    elemento.classList.remove(
                         "usato"
                     );
 
                 }
 
             }
+
+
+
             registraMossa(
                 cella,
                 "X"
             );
 
-            cella.innerHTML = "X";
+
+
+            // creo la struttura se non esiste
+
+            if (!griglia[riga][colonna]) {
+
+
+                griglia[riga][colonna] = {
+
+                    valore: null,
+
+                    note: []
+
+                };
+
+
+            }
+
+
+
+            // cambio solo il valore, non le note
+
+            griglia[riga][colonna].valore = "X";
+
+
+
+            cella.dataset.alias = "X";
 
 
             cella.className =
                 "cella xMappa";
 
 
-            // tolgo l'alias perché ora c'è una X
-            cella.dataset.alias = "X";
 
+            // aggiorna subito la grafica
 
-            salvaCella(
-                cella,
-                "X"
-            );
+            disegnaCella(cella);
+
 
 
             salvaPartita();
 
+
             aggiornaElementiDisponibili();
-            salvaSoluzione();
+
 
         }
 
@@ -2013,11 +2149,8 @@ function caricaGiocatore(nome) {
         function apriSceltaNomi(cella) {
 
 
-
             let vecchio =
-                document.getElementById(
-                    "menuNomi"
-                );
+                document.getElementById("menuNomi");
 
 
             if (vecchio) {
@@ -2029,17 +2162,10 @@ function caricaGiocatore(nome) {
 
 
             let menu =
-                document.createElement(
-                    "div"
-                );
+                document.createElement("div");
 
 
             menu.id = "menuNomi";
-
-
-
-            let posizione =
-                cella.getBoundingClientRect();
 
 
 
@@ -2056,13 +2182,20 @@ function caricaGiocatore(nome) {
 
 
 
-
             document
                 .querySelectorAll(".schedaElemento")
                 .forEach(elemento => {
 
 
+
+                    // INSERISCI NOME:
+                    // mostra solo quelli non già usati
+                    //
+                    // INSERISCI NOTA:
+                    // mostra tutti
+
                     if (
+                        modalitaInserimento == "nota" ||
                         !elemento.classList.contains("usato")
                     ) {
 
@@ -2076,32 +2209,58 @@ function caricaGiocatore(nome) {
 
 
                         let bottone =
-                            document.createElement(
-                                "button"
-                            );
+                            document.createElement("button");
 
 
 
-                        bottone.innerText = nome;
+                        bottone.innerText =
+                            nome;
 
 
 
-                        bottone.addEventListener("click", function (e) {
-
-                            e.preventDefault();
-                            e.stopPropagation();
-
-
-                            inserisciElemento(
-                                cella,
-                                elemento
-                            );
+                        bottone.addEventListener(
+                            "click",
+                            function (e) {
 
 
-                            menu.remove();
+                                e.preventDefault();
+
+                                e.stopPropagation();
 
 
-                        });
+
+                                if (
+                                    modalitaInserimento == "nome"
+                                ) {
+
+
+                                    inserisciElemento(
+                                        cella,
+                                        elemento
+                                    );
+
+
+                                }
+                                else if (
+                                    modalitaInserimento == "nota"
+                                ) {
+
+
+                                    inserisciNota(
+                                        cella,
+                                        elemento
+                                    );
+
+
+                                }
+
+
+
+                                menu.remove();
+
+
+                            }
+                        );
 
 
 
@@ -2142,42 +2301,99 @@ function caricaGiocatore(nome) {
             elemento
         ) {
 
-            // se nella cella c'era già un elemento
-            if (cella.dataset.alias) {
 
-                let vecchio =
+            let riga =
+                cella.dataset.riga;
+
+
+            let colonna =
+                cella.dataset.colonna;
+
+
+
+            // creo la struttura se non esiste
+
+            if (!griglia[riga][colonna]) {
+
+
+                griglia[riga][colonna] = {
+
+                    valore: null,
+
+                    note: []
+
+                };
+
+
+            }
+
+
+
+            // se c'era già un personaggio nella cella lo libero
+
+            let vecchio =
+                griglia[riga][colonna].valore;
+
+
+
+            if (
+                vecchio &&
+                vecchio != "X"
+            ) {
+
+
+                let vecchioElemento =
                     document.querySelector(
-                        '[data-alias="' + cella.dataset.alias + '"]'
+                        '[data-alias="' + vecchio + '"]'
                     );
 
 
-                if (vecchio) {
+                if (vecchioElemento) {
 
-                    vecchio.classList.remove(
+                    vecchioElemento.classList.remove(
                         "usato"
                     );
 
                 }
 
+
             }
-          
+
+
 
             let alias =
                 elemento.dataset.alias;
 
+
+
             registraMossa(
-    cella,
-    alias
-);
-            cella.innerHTML = alias;
+                cella,
+                alias
+            );
+
+
+
+            // aggiorno prima il dato
+
+            griglia[riga][colonna].valore =
+                alias;
+
+
+
+            // poi la grafica
+
+            disegnaCella(cella);
+
 
 
             cella.className =
                 "cella aliasMappa";
 
 
+
             cella.dataset.alias =
                 alias;
+
 
 
             elemento.classList.add(
@@ -2185,19 +2401,157 @@ function caricaGiocatore(nome) {
             );
 
 
-            salvaCella(
-                cella,
-                alias
-            );
-
 
             salvaPartita();
+
+
             aggiornaElementiDisponibili();
-            salvaSoluzione();
+
+
 
         }
 
+        function inserisciNota(cella, elemento) {
 
+
+            let alias =
+                elemento.dataset.alias;
+
+
+            let riga =
+                cella.dataset.riga;
+
+
+            let colonna =
+                cella.dataset.colonna;
+
+
+
+            // se la cella non ha ancora note
+            if (!griglia[riga][colonna].note) {
+
+                griglia[riga][colonna].note = [];
+
+            }
+
+
+
+            let note =
+                griglia[riga][colonna].note;
+
+
+
+            // se la nota esiste già la cancella
+            if (
+                note.includes(alias)
+            ) {
+
+
+                note.splice(
+                    note.indexOf(alias),
+                    1
+                );
+
+
+            }
+            else {
+
+
+                if (note.length >= 9) {
+
+                    alert("Non c'è spazio per altre note");
+
+                    return;
+
+                }
+
+
+                note.push(alias);
+
+
+            }
+
+
+
+            disegnaCella(cella);
+
+
+
+            salvaPartita();
+
+
+        }
+        function disegnaCella(cella) {
+
+
+            let riga =
+                cella.dataset.riga;
+
+
+            let colonna =
+                cella.dataset.colonna;
+
+
+            let dati =
+                griglia[riga][colonna];
+
+
+            if (!dati) {
+
+                return;
+
+            }
+
+
+
+            let html = "";
+
+
+
+            if (
+                dati.note &&
+                dati.note.length > 0
+            ) {
+
+
+                html += "<div class='noteCella'>";
+
+
+
+                dati.note.forEach(
+                    (nota, indice) => {
+
+
+                        html +=
+                            "<span class='singolaNota nota"
+                            + (indice + 1)
+                            + "'>"
+                            + nota +
+                            "</span>";
+
+
+                    }
+                );
+
+
+                html += "</div>";
+
+            }
+
+
+
+            if (dati.valore) {
+
+                html += dati.valore;
+
+            }
+
+
+
+            cella.innerHTML = html;
+
+
+        }
 
 
 
@@ -2209,63 +2563,6 @@ function caricaGiocatore(nome) {
         function cancellaCella(cella) {
 
 
-            let valore =
-                cella.innerHTML;
-
-
-
-            if (valore != "") {
-
-                registraMossa(
-                    cella,
-                    ""
-                );
-                document
-                    .querySelectorAll(".schedaElemento")
-                    .forEach(elemento => {
-
-
-                        let nome =
-                            elemento.querySelector(
-                                ".nomeElemento"
-                            ).innerText;
-
-
-
-                        let alias =
-                            nome
-                                .substring(0, 2)
-                                .toUpperCase();
-
-
-
-                        if (alias == valore) {
-
-
-                            elemento.classList.remove(
-                                "usato"
-                            );
-
-
-                        }
-
-
-
-                    });
-
-
-
-            }
-
-
-
-            cella.innerHTML = "";
-
-
-            cella.className = "cella";
-
-            cella.dataset.alias = "";
-
             let riga =
                 cella.dataset.riga;
 
@@ -2275,15 +2572,96 @@ function caricaGiocatore(nome) {
 
 
 
-            griglia[riga][colonna] = null;
+            let valore =
+                griglia[riga][colonna]
+                    ? griglia[riga][colonna].valore
+                    : null;
+
+
+
+            if (valore) {
+
+
+                registraMossa(
+                    cella,
+                    ""
+                );
+
+
+
+                // libera il personaggio dalla lista
+                document
+                    .querySelectorAll(".schedaElemento")
+                    .forEach(elemento => {
+
+
+                        if (
+                            elemento.dataset.alias == valore
+                        ) {
+
+                            elemento.classList.remove(
+                                "usato"
+                            );
+
+                        }
+
+
+                    });
+
+
+            }
+
+
+
+            // cancella solo il valore principale
+            // NON tocca griglia[riga][colonna].note
+
+            if (!griglia[riga][colonna]) {
+
+
+                griglia[riga][colonna] = {
+
+                    valore: null,
+
+                    note: []
+
+                };
+
+
+            }
+            else {
+
+
+                griglia[riga][colonna].valore = null;
+
+
+            }
+
+
+
+            cella.dataset.alias = "";
+
+
+
+            cella.className =
+                "cella";
+
+
+
+            // ridisegna mantenendo le note
+
+            disegnaCella(cella);
 
 
 
             chiudiMenuNomi();
 
 
+
             salvaPartita();
 
+
+            aggiornaElementiDisponibili();
 
 
         }
@@ -2295,8 +2673,6 @@ function caricaGiocatore(nome) {
         // =====================================
         // SALVA VALORE CELLA
         // =====================================
-
-
         function salvaCella(
             cella,
             valore
@@ -2312,7 +2688,22 @@ function caricaGiocatore(nome) {
 
 
 
-            griglia[r][c] = valore;
+            // se la cella non esiste ancora la creo
+            if (!griglia[r][c]) {
+
+                griglia[r][c] = {
+
+                    valore: null,
+
+                    note: []
+
+                };
+
+            }
+
+
+
+            griglia[r][c].valore = valore;
 
 
         }
@@ -2337,16 +2728,13 @@ function caricaGiocatore(nome) {
         // SALVA PARTITA IN CORSO
         // =====================================
 
-
         function salvaPartita() {
-
 
 
             let gioco =
                 giocatore.giochi[
                 giocatore.corrente - 1
                 ];
-
 
 
             gioco.stato = [];
@@ -2359,9 +2747,15 @@ function caricaGiocatore(nome) {
                 for (let c = 0; c < DIMENSIONE; c++) {
 
 
-
                     if (
-                        griglia[r][c] != null
+                        griglia[r][c] &&
+                        (
+                            griglia[r][c].valore != null ||
+                            (
+                                griglia[r][c].note &&
+                                griglia[r][c].note.length > 0
+                            )
+                        )
                     ) {
 
 
@@ -2371,15 +2765,14 @@ function caricaGiocatore(nome) {
 
                             colonna: c,
 
-                            valore:
-                                griglia[r][c]
+                            valore: griglia[r][c].valore,
 
+                            note: griglia[r][c].note || []
 
                         });
 
 
                     }
-
 
 
                 }
@@ -2390,7 +2783,6 @@ function caricaGiocatore(nome) {
 
 
             salva();
-
 
 
         }
@@ -2407,7 +2799,6 @@ function caricaGiocatore(nome) {
         function caricaStato() {
 
 
-
             let gioco =
                 giocatore.giochi[
                 giocatore.corrente - 1
@@ -2415,16 +2806,14 @@ function caricaGiocatore(nome) {
 
 
 
-
             if (
+                !gioco.stato ||
                 gioco.stato.length == 0
             ) {
 
                 return;
 
             }
-
-
 
 
 
@@ -2444,17 +2833,35 @@ function caricaGiocatore(nome) {
 
 
 
-                        cella.innerHTML =
-                            posizione.valore;
+                        griglia[
+                            posizione.riga
+                        ]
+                        [
+                            posizione.colonna
+                        ]
+                            =
+                        {
+
+                            valore:
+                                posizione.valore,
+
+                            note:
+                                posizione.note || []
+
+                        };
 
 
 
-                        if (
-                            posizione.valore == "X"
-                        ) {
+                        if (posizione.valore == "X") {
+
 
                             cella.className =
                                 "cella xMappa";
+
+
+                            cella.dataset.alias =
+                                "X";
+
 
                         }
                         else {
@@ -2464,18 +2871,15 @@ function caricaGiocatore(nome) {
                                 "cella aliasMappa";
 
 
+                            cella.dataset.alias =
+                                posizione.valore;
+
+
                         }
 
 
 
-                        griglia[
-                            posizione.riga
-                        ]
-                        [
-                            posizione.colonna
-                        ]
-                            =
-                            posizione.valore;
+                        disegnaCella(cella);
 
 
 
@@ -2483,12 +2887,12 @@ function caricaGiocatore(nome) {
 
 
 
-                });
+                }
+            );
+
 
 
             aggiornaElementiDisponibili();
-            
-
 
 
         }
@@ -2513,8 +2917,7 @@ function caricaGiocatore(nome) {
                 for (let c = 0; c < DIMENSIONE; c++) {
 
 
-                    let valore =
-                        griglia[r][c];
+                    let valore = griglia[r][c].valore;
 
 
                     if (valore) {
@@ -2600,8 +3003,7 @@ function caricaGiocatore(nome) {
 
 
 
-                    gioco.soluzione[r][c] =
-                        griglia[r][c];
+                    gioco.soluzione[r][c] = griglia[r][c].valore;
 
 
                 }
