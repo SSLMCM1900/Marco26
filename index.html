@@ -108,7 +108,8 @@
         #sinistraInventario {
             width: 30%;
             height: 100%;
-            overflow: auto;
+            display: flex;
+            flex-direction: column;
             padding: 20px;
             background: rgba(239,225,190,0.93);
             border-right: 6px solid #3b2512;
@@ -142,9 +143,9 @@
         #testataInventario {
             width: 95%;
             display: grid;
-            grid-template-columns: 150px 1fr 150px;
+            grid-template-columns: 150px auto 150px;
             align-items: center;
-            margin-bottom: 15px;
+            column-gap: 40px;
         }
 
         #bottoneRegolamento {
@@ -155,7 +156,8 @@
         }
 
         #titoloInventario {
-            justify-self: center;
+            justify-self: end;
+            margin-right: 17px;
         }
 
         #contatore {
@@ -165,7 +167,7 @@
 
 
         #titoloInventario {
-            font-size: 55px;
+            font-size: 50px;
             font-weight: bold;
             letter-spacing: 12px;
             color: #24150b;
@@ -199,30 +201,34 @@
    ELEMENTI
 ===================================== */
 
-
         #grigliaElementi {
-            width: 100%;
+            flex: 1;
+            overflow-y: auto;
             display: grid;
-            grid-template-columns: repeat(3,1fr);
+            grid-template-columns: repeat(2,1fr);
             gap: 15px;
+            align-items: start;
+            grid-auto-rows: max-content;
         }
-
 
 
 
 
         .schedaElemento {
             min-height: 150px;
+            height: max-content;
             background: linear-gradient( 145deg, #f8edcf, #cbb27c );
             border: 3px solid #5a3517;
             border-radius: 15px;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.6), inset 0 0 10px rgba(255,255,255,0.4);
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            box-shadow: 5px 5px 15px black;
+            justify-content: flex-start;
+            padding: 10px;
+            transition: 0.2s;
+            font-size: 13px;
         }
-
 
 
             .schedaElemento img {
@@ -443,12 +449,8 @@
 
 
         #informazioniCaso {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 170px;
-            padding: 10px;
+            flex-shrink: 0;
+            margin-bottom: 20px;
             background: rgba(239,225,190,0.95);
             border: 2px solid #5a3517;
             border-radius: 10px;
@@ -508,15 +510,9 @@
             width: 90%;
             min-height: 35px;
             height: auto;
-            padding: 6px;
-            margin-top: 8px;
-            text-align: center;
-            font-size: 12px;
-            line-height: 1.2;
-            overflow-wrap: break-word;
+            overflow: visible;
             white-space: normal;
-            background: rgba(255,255,255,.4);
-            border-radius: 8px;
+            word-break: break-word;
         }
         /* =====================================
    NAVIGAZIONE FINALE
@@ -555,7 +551,19 @@
 
 
 
+            <div id="informazioniCaso">
 
+                <h3>INFORMAZIONI GENERALI</h3>
+
+                <b>OGGETTI OCCUPABILI</b>
+                <p id="oggettiOccupabili">-</p>
+
+
+
+                <b>INDIZI AGGIUNTIVI</b>
+                <p id="indiziGenerali">-</p>
+
+            </div>
             <!-- griglia elementi -->
             <div id="grigliaElementi">
 
@@ -751,7 +759,7 @@
 
 
                 <div id="contatore">
-                    Murdoku 1 / 5
+                    1 / 5
                 </div>
 
 
@@ -802,19 +810,7 @@
 
 
                 </div>
-                <div id="informazioniCaso">
-
-                    <h3>INFORMAZIONI GENERALI</h3>
-
-                    <b>OGGETTI OCCUPABILI</b>
-                    <p id="oggettiOccupabili">-</p>
-
-
-
-                    <b>INDIZI AGGIUNTIVI</b>
-                    <p id="indiziGenerali">-</p>
-
-                </div>
+                
 
 
                 <!-- verifica -->
@@ -1809,7 +1805,7 @@ function caricaGiocatore(nome) {
                 "contatore"
             ).innerHTML =
 
-                "Murdoku "
+                ""
                 +
                 numero
                 +
