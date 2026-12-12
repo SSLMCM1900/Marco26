@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="MURDOKU">
-    <link rel="apple-icon" href="icona.png">
+    <link rel="icon" href="icona.png">
     <title>Pagina con area principale, sidebar e ricette</title>
     <style>
         /* =====================================
@@ -661,7 +661,7 @@
                         Fuoco
                     </div>
 
-                    <img src="fuoco.png">
+                    <img src="caterina.png">
 
                     <div class="indizioElemento">
                         -
@@ -675,7 +675,7 @@
                         Terra
                     </div>
 
-                    <img src="terra.png">
+                    <img src="caterina.png">
 
                     <div class="indizioElemento">
                         -
@@ -1007,7 +1007,7 @@
 
 
         datiMurdoku[3].informazioni.occupabili =
-            "Il letto è da considerarsi come un blocco 3 * 4. Le uniche 4 caselle NON occupabili sono le due in alto al centro dello schienale e le due con i comodini. Il divano è un 2 * 2 tutto occupabile.Scale e wc sono occupabili. Il mobiletto in bagno occupa due caselle e NON è occupabile";
+            "Il letto è da considerarsi come un blocco 3 * 4. Le uniche 4 caselle NON occupabili sono le due in alto al centro dello schienale e le due con i comodini. Il divano è un 2 * 2 tutto occupabile.Scale, wc e doccia sono occupabili. Il mobiletto in bagno occupa due caselle e NON è occupabile";
 
 
 
@@ -1015,6 +1015,15 @@
 
 datiMurdoku[3].informazioni.indizi =
             "In ogni stanza o ci sono lo stesso numero di persone fra maschi e femmine o c'è una sola persona"; 
+        datiMurdoku[4].informazioni.occupabili =
+            "Tutte le giostre e le panchine. Le giostre sono 5:  Piscina di palline (2*2), i due cavallini in area relax da considerare come giostre distinte, castello con scivolo a tubo nell' area centrale (occupa un rettangolo 3* 4 con le due caselle aggiuntive corrispondenti a dove finisce il tubo, tutte occupabili) e lo scivolo nell' area centrale (2*2  con l aggiunta della casella dove finisce lo scivolo, tutte occupabili). Il resto degli oggetti NON è occupabile";
+
+
+
+
+
+        datiMurdoku[4].informazioni.indizi =
+            "Almeno 3 giostre sono occupate da almeno una persona"; 
 
 
         datiMurdoku[0].indiziPersone =
@@ -1086,7 +1095,7 @@ datiMurdoku[3].informazioni.indizi =
 
             "Ero seduta",
 
-            "Ero in giardino ma non accanto a un vaso né alla panchina",
+            "Ero in giardino ma non accanto a un vaso né alla panchina. I fiori più vicini non erano gialli",
 
             "Ero la persona più a sud nella mia stanza. Cinque colonne a est c'era un uomo",
 
@@ -1123,6 +1132,20 @@ datiMurdoku[3].informazioni.indizi =
 
             "Sono il festeggiato! Devo stare con un'altra persona"
 
+        ];
+        datiMurdoku[4].indiziPersone = [
+            "Era nello spogliatoio delle donne, su una panchina. In quello degli uomini c'era almeno un maschio",
+            "Era a sud-ovest di Marco. Una riga a sud di lei c'era una donna",
+            "Era affianco a una pianta",
+            "Se la sala feste era vuota stavo nella sesta colonna terza riga, altrimenti nella nona colonna seconda riga",
+            "Se almeno uno dei due cavallini era occupato allora stavo su un cavallino, altrimenti nell'atrio",
+            "Due colonne a est di me c'è una donna",
+            "Una riga a nord di me e una a sud di me c'erano due maschi",
+            "Se l'atrio era vuoto era nello spogliatoio dei maschi, altrimenti nell'atrio",
+            "Non ho niente da dirti, mi dispiace",
+            "Solamente lei e un'altra persona erano su una panchina. Non era negli spogliatoi degli uomini",
+            "Era affianco a un orsacchiotto. C'era un'altra persona affianco a un orsacchiotto, a nord di lui",
+            "Sono il festeggiato! Devo stare con un'altra persona"
         ];
         datiMurdoku[0].personaggi = [
 
@@ -1283,9 +1306,9 @@ datiMurdoku[3].informazioni.indizi =
                 immagine: "rosalba.png"
             },
             {
-                nome: "Guso",
-                alias: "GU",
-                immagine: "guso.png"
+                nome: "Pin",
+                alias: "PI",
+                immagine: "pin.png"
             },
             {
                 nome: "Pres",
@@ -1348,9 +1371,9 @@ datiMurdoku[3].informazioni.indizi =
             },
 
             {
-                nome: "Pin",
-                alias: "PI",
-                immagine: "pin.png"
+                nome: "Guso",
+                alias: "GU",
+                immagine: "guso.png"
             },
 
             {
@@ -1397,6 +1420,69 @@ datiMurdoku[3].informazioni.indizi =
                 immagine: "casu.png"
             }
 
+        ];
+
+        datiMurdoku[4].personaggi = [
+            {
+                nome: "Sara",
+                alias: "SA",
+                immagine: "sara.png"
+            },
+            {
+                nome: "Denise",
+                alias: "DE",
+                immagine: "denise.png"
+            },
+            {
+                nome: "Caterina",
+                alias: "CA",
+                immagine: "caterina.png"
+            },
+            {
+                nome: "Irene",
+                alias: "IR",
+                immagine: "irene.png"
+            },
+            {
+                nome: "Lorenzo",
+                alias: "LO",
+                immagine: "lorenzo.png"
+            },
+            {
+                nome: "Nico",
+                alias: "NI",
+                immagine: "nico.png"
+            },
+            {
+                nome: "Pin",
+                alias: "PI",
+                immagine: "pin.png"
+            },
+            {
+                nome: "Fiorenzo",
+                alias: "FI",
+                immagine: "fiorenzo.png"
+            },
+            {
+                nome: "Alessia",
+                alias: "AL",
+                immagine: "alessia.png"
+            },
+            {
+                nome: "Beatrice",
+                alias: "BE",
+                immagine: "beatrice.png"
+            },
+            {
+                nome: "Bruno",
+                alias: "BR",
+                immagine: "bruno.png"
+            },
+            {
+                nome: "Marco",
+                alias: "MA",
+                immagine: "casu.png"
+            }
         ];
 
        let giocatore = null;
@@ -3073,7 +3159,7 @@ function caricaGiocatore(nome) {
                 { elemento: "AN", riga: 3, colonna: 4 },
                 { elemento: "BE", riga: 4, colonna: 1 },
                 { elemento: "BA", riga: 5, colonna: 8 },
-                { elemento: "GU", riga: 6, colonna: 12 },
+                { elemento: "PI", riga: 6, colonna: 12 },
                 { elemento: "RO", riga: 7, colonna: 9 },
                 { elemento: "NI", riga: 8, colonna: 2 },
                 { elemento: "PR", riga: 9, colonna: 11 },
@@ -3085,7 +3171,7 @@ function caricaGiocatore(nome) {
 
             // MURDOKU 4
             [
-                { elemento: "PI", riga: 1, colonna: 1 },
+                { elemento: "GU", riga: 1, colonna: 1 },
                 { elemento: "BE", riga: 2, colonna: 4 },
                 { elemento: "BA", riga: 3, colonna: 9 },
                 { elemento: "SI", riga: 4, colonna: 6 },
@@ -3103,7 +3189,18 @@ function caricaGiocatore(nome) {
 
             // MURDOKU 5
             [
-
+                { elemento: "CA", riga: 1, colonna: 6 },
+                { elemento: "IR", riga: 2, colonna: 9 },
+                { elemento: "FI", riga: 3, colonna: 7 },
+                { elemento: "PI", riga: 4, colonna: 3 },
+                { elemento: "LO", riga: 5, colonna: 12 },
+                { elemento: "MA", riga: 6, colonna: 8 },
+                { elemento: "BE", riga: 7, colonna: 11 },
+                { elemento: "SA", riga: 8, colonna: 1 },
+                { elemento: "DE", riga: 9, colonna: 5 },
+                { elemento: "AL", riga: 10, colonna: 10 },
+                { elemento: "NI", riga: 11, colonna: 4},
+                { elemento: "BR", riga: 12, colonna: 2 }
             ]
 
         ];
@@ -3175,7 +3272,10 @@ function caricaGiocatore(nome) {
         }
 
         function verificaGioco() {
-
+            console.log(
+                soluzioniMurdoku[
+                giocatore.corrente - 1
+                ]);
 
             let soluzione =
                 soluzioniMurdoku[
@@ -3204,20 +3304,22 @@ function caricaGiocatore(nome) {
 
 
 
-                if (
-                    !cella ||
-                    cella.innerHTML != posizione.elemento
-                ) {
+                let valore =
+                    griglia[riga][colonna]
+                        ? griglia[riga][colonna].valore
+                        : null;
+
+                if (valore != posizione.elemento) {
 
                     corretto = false;
 
                 }
-
-
+              
+                
 
             });
 
-
+     
 
             if (corretto) {
 
@@ -3366,7 +3468,7 @@ function caricaGiocatore(nome) {
         }
         function creaNavigazione() {
 
-
+            document.getElementById("verifica").hidden=true;
 
             let box =
                 document.getElementById(
